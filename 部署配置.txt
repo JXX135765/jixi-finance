@@ -1,0 +1,85 @@
+========== 江溪溪拌粉财务系统 - 部署配置文件 ==========
+
+【用户信息】
+邮箱：yunhui135765@gmail.com
+密码：yunhui&123456
+GitHub用户名：yunhui-finance
+项目名称：jixi-finance
+Railway项目名：jixi-finance
+
+【第1步：本地环境初始化】
+运行命令：
+cd D:\Backup\Documents\Claude\Projects\财务可视化\backend
+git init
+git config user.name "yunhui"
+git config user.email "yunhui135765@gmail.com"
+git add .
+git commit -m "Initial commit"
+
+【第2步：创建虚拟环境】
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+
+【第3步：测试本地应用】
+python app.py
+访问：http://localhost:5000/health
+应该看到：{"status": "ok"}
+
+【第4步：GitHub配置】
+访问：https://github.com/signup
+邮箱：yunhui135765@gmail.com
+密码：yunhui&123456
+用户名：yunhui-finance
+
+创建仓库：jixi-finance（不要初始化README）
+
+【第5步：推送到GitHub】
+git remote add origin https://github.com/yunhui-finance/jixi-finance.git
+git branch -M main
+git push -u origin main
+
+【第6步：Railway部署】
+访问：https://railway.app
+用GitHub账号登录
+New Project → Deploy from GitHub
+选择：jixi-finance 仓库
+Root directory：backend
+等待部署完成
+
+【第7步：添加数据库】
+在Railway项目中：
+Add Service → Database → PostgreSQL
+等待初始化
+
+【第8步：配置环境变量】
+在Railway应用中设置：
+FLASK_ENV = production
+JWT_SECRET_KEY = （生成随机字符串）
+
+生成命令：
+python -c "import secrets; print(secrets.token_hex(32))"
+
+DATABASE_URL 会自动设置
+
+【第9步：验证部署】
+访问：https://your-app-name-production.railway.app/health
+应该看到：{"status": "ok"}
+
+【第10步：配置前端】
+编辑：D:\Backup\Documents\Claude\Projects\财务可视化\financial_management_pro.html
+找到最前面的 <script> 标签
+添加：
+const API_URL = 'https://your-app-name-production.railway.app';
+const TOKEN_KEY = 'auth_token';
+
+【第11步：测试系统】
+在浏览器打开HTML文件
+注册新用户
+登录
+创建门店
+上传数据
+
+【完成！】
+你的系统已在线！
+分享URL给团队成员使用
